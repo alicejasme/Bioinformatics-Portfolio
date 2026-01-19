@@ -13,6 +13,10 @@ Focus: Investigating a Parkinson's target protein using AlphaFold and molecular 
 
 Tools: Python, PyMOL, AlphaFold.
 
+Data Science & Population Genetics:
+Objective: Developing a pipeline to process and filter genomic variant data (.tsv files).
+Skills: Data imputation (mean/mode), statistical filtering, and data visualization using Pandas, NumPy, and Matplotlib.
+
 Bioinformatics Workflows
 Scripts for processing genomic data and automating biological data analysis using Python and Bash.
 
