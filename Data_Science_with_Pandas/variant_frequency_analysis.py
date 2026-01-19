@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 from matplotlib_venn import venn3
 
 # --- Population-Based Variant Frequency Analysis ---
-# Description: This script processes genomic variant data, handles missing values 
+# Script processes genomic variant data, handles missing values 
 # using population-specific means, and visualizes overlaps across populations.
 
 file_path = 'variants.tsv'
