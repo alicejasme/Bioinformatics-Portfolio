@@ -1,5 +1,5 @@
-# Title: Biostatistics and Data Visualization Portfolio
-# Description: Demonstrating data manipulation (tidyverse), statistical testing (t-tests), 
+# Data Visualization
+# Demonstrating data manipulation (tidyverse), statistical testing (t-tests), 
 # and advanced visualization (ggplot2) using biological datasets.
 
 # Setup and Environment
