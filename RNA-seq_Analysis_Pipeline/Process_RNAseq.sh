@@ -1,14 +1,20 @@
 #!/bin/bash
-# Pipeline for RNA-seq Alignment using STAR
-# Create index directory
+# RNA-SEQ WORKFLOW
+# Pipeline: Indexing -> Alignment (STAR) -> Quantification (HTSeq)
 
-mkdir -p chr1_hg38_index
+# 1- Environment Setup
+# Create and activate the specific environment with STAR, Samtools, and HTSeq
+# conda create -n bfblab2 -c bioconda igv star samtools htseq
+# conda activate bfblab2
 
+# 2- Prepare Directories
+# Create folders to keep genome indices and alignment outputs organized
+mkdir chr1_hg38_index
+mkdir starTest
 
-# Making sure of all the files are downloaded
-ls -al ./
-
-# Generate Genome Index
+# 3- Generate Genome Index
+# STAR needs a genome index before aligning. 
+# We use the specific overhang (62) for read length optimization.
 STAR --runThreadN 2 \
 --runMode genomeGenerate \
 --genomeDir chr1_hg38_index \
@@ -17,32 +23,36 @@ STAR --runThreadN 2 \
 --sjdbOverhang 62 \
 --genomeSAindexNbases 12
 
-# Checking the output folder of the index files
-ls -al chr1_hg38_index/
+# 4- Align Reads to Genome
+# Unzip the reads first because STAR prefers uncompressed FASTQ
+gunzip SRR1039512sub_*.fastq.gz
 
-# Create folder for alignment outputs
-mkdir -p star_output/
-
-# unzip the reads star doesnt like gzipped files!!
-#gunzip SRR1039512sub_*.fastq.gz
-
-# Increase the process limits
+# Increase system limits to avoid file read errors
 ulimit -n 1000
 
-# Aligning reads (FastQ to BAM)
-STAR --genomeDir hg38_index/ \
+# Run the alignment (Map reads to the indexed genome)
+# Outputs a BAM file sorted by coordinate (easier for downstream analysis)
+STAR --genomeDir chr1_hg38_index/ \
 --runThreadN 6 \
---readFilesIn reads_1.fastq reads_2.fastq \
---outSAMtype BAM SortedByCoordinate \
---outFileNamePrefix star_output/
+--readFilesIn SRR1039512sub_1.fastq SRR1039512sub_2.fastq \
+--outFileNamePrefix starTest/ \
+--outSAMtype BAM SortedByCoordinate
 
-#check the outputs folder
-ls -al star_output/
+# 5- Index the BAM File
+# Indexing allows for fast random access, required for visualization in IGV
+samtools index starTest/Aligned.sortedByCoord.out.bam
 
-# Index the alignment file for visualization
-samtools index star_output/Aligned.sortedByCoord.out.bam
+# (Optional) Visualization
+# Open IGV to visually inspect coverage: 
+# igv &
 
-#bash Process_RNAseq.sh
+# 6- Quantification (Counting Reads)
+# Count how many reads map to each gene using HTSeq
+# -i gene_name: Use gene names as identifiers in the output
+htseq-count -i gene_name \
+-f bam starTest/Aligned.sortedByCoord.out.bam \
+RNAseqTutorial_1_data/Hg38_chr1_exons.gtf > SRR1039512.counts
 
-# igv
-
+# 7- Check Results
+# Inspect the final counts file
+less SRR1039512.counts
