@@ -81,3 +81,18 @@ def purine_counter(seq):
     return num_purines 
 
 print("num purines :", purine_counter('CAGTCAGTAAACCTGG'))
+
+def pyrimidine_counter(seq):
+    """Counts number of Pyrimidines (C and T) in a sequence."""
+    num_pyrimidines = 0
+    for nuc in seq:
+        if nuc in ['C', 'T']:
+            num_pyrimidines += 1
+    return num_pyrimidines
+
+# Test both functions
+test_seq = 'CAGTCAGTAAACCTGG'
+print(f"Sequence: {test_seq}")
+print(f"Purine Count: {purine_counter(test_seq)}")
+print(f"Pyrimidine Count: {pyrimidine_counter(test_seq)}")
+
